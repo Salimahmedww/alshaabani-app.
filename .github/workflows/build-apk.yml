@@ -31,10 +31,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Remove background plugin (temporary)
+      - name: Adjust plugins for Capacitor 6
         working-directory: alshaabani-android
         run: |
-          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));delete p.dependencies['@capacitor-community/background-geolocation'];fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));delete p.dependencies['@capacitor-community/background-geolocation'];p.dependencies['@capacitor-community/text-to-speech']='5.1.0';fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
 
       - name: Install packages
         working-directory: alshaabani-android
